@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vepaly-Online Education Center | VEPALY KEY</title>
+  <style>
+    :root {
+      --navy: #112236;
+      --navy-light: #1a3350;
+      --gold: #e5b84b;
+      --gold-soft: rgba(229, 184, 75, 0.14);
+      --bg: #0b1624;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Top Bar */
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .lang-btn {
+      background: var(--navy);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, var(--navy), #0d1b2a);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 1.75rem; letter-spacing: 1px; margin-bottom: 6px; }
+    .hero h2 { color: var(--gold); font-size: 1.3rem; margin-bottom: 12px; }
+    .author-box {
+      background: var(--gold-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .author-box strong { color: var(--gold); display: block; margin-bottom: 2px; }
+
+    /* Cards */
+    .card {
+      background: var(--navy);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .card.breakthrough {
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 24px rgba(229, 184, 75, 0.12);
+    }
+    .section-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .card h3 { color: var(--gold); font-size: 1.25rem; margin-bottom: 8px; }
+    .card-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+
+    /* Filter Buttons */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: var(--navy); }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .book-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(229, 184, 75, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .book-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .book-info { padding: 10px; text-align: center; }
+    .book-tag { font-size: 0.68rem; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .book-title { font-size: 0.88rem; font-weight: 600; margin-top: 2px; }
+
+    /* Buttons */
+    .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 14px; }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-wa { background: #22c55e; }
+    .btn-tg { background: #0284c7; }
+    .btn-ig { background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6); }
+    .btn-call { background: var(--gold); color: var(--navy); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal img { max-width: 100%; max-height: 88vh; border: 2px solid var(--gold); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-bar">
+      <button class="lang-btn" onclick="toggleLang()">🌐 Русский / EN</button>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="badge" data-en="🔑 100% ENGLISH IMMERSION" data-ru="🔑 100% ПОЛНОЕ ПОГРУЖЕНИЕ В ENGLISH">🔑 100% ENGLISH IMMERSION</span>
+      <h1>VEPALY-ONLINE EDUCATION CENTER</h1>
+      <h2 data-en="Program: VEPALY KEY" data-ru="Программа: VEPALY KEY">Program: VEPALY KEY</h2>
+      <div class="author-box">
+        <strong data-en="Author: Muhammetgurbanov Ishanguly Annaberdiyevich" data-ru="Автор программы: Мухамметгурбанов Ишангулы Аннабердиевич">Author: Muhammetgurbanov Ishanguly Annaberdiyevich</strong>
+        <span data-en="Associate Professor, reviewer, author of textbooks and the Vepaly KEY methodology, founder of Vepaly-Online Education Center"
+              data-ru="Доцент, рецензент, автор учебников и методики Vepaly KEY, основатель Международного образовательного онлайн-центра Vepaly-Online Education Center">
+          Associate Professor, reviewer, author of textbooks and the Vepaly KEY methodology, founder of Vepaly-Online Education Center
+        </span>
+      </div>
+    </div>
+
+    <!-- ADVERTISING TEXT -->
+    <div class="card">
+      <h3 data-en="About the VEPALY KEY Program" data-ru="О программе VEPALY KEY">About the VEPALY KEY Program</h3>
+      <div id="ad-text">
+        <!-- PASTE YOUR ADVERTISING TEXT BELOW -->
+        <p style="color: var(--muted);"
+           data-en="[Paste your English advertising text here — or send it in chat and I will format it cleanly for both English and Russian!]"
+           data-ru="[Вставьте ваш рекламный текст сюда — или отправьте его в чат, и я оформлю его на русском и английском языках!]">
+          [Paste your English advertising text here — or send it in chat and I will format it cleanly for both English and Russian!]
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 1: BREAKTHROUGH SPECIALIZED PROGRAMS (17 COURSES) -->
+    <div class="card breakthrough">
+      <span class="section-pill" data-en="🌍 Global Educational Breakthrough" data-ru="🌍 Мировой образовательный прорыв">🌍 Global Educational Breakthrough</span>
+      <h3 data-en="🚀 Exclusive Specialized & Industry Immersion Courses (17 Programs)"
+          data-ru="🚀 Уникальные специализированные и отраслевые курсы (17 программ)">
+        🚀 Exclusive Specialized & Industry Immersion Courses (17 Programs)
+      </h3>
+      <p class="card-sub"
+         data-en="Rare, high-precision 100% English textbooks engineered specifically for global specialists, engineers, doctors, and executives — tap any book to inspect."
+         data-ru="Уникальные авторские учебники со 100% погружением в английский язык для инженеров, врачей, финансистов и руководителей — нажмите на книгу для просмотра.">
+        Rare, high-precision 100% English textbooks engineered specifically for global specialists, engineers, doctors, and executives — tap any book to inspect.
+      </p>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterBooks('all', this)">All Specialized (17)</button>
+        <button class="filter-btn" onclick="filterBooks('tech', this)">Engineering, IT & Aviation (6)</button>
+        <button class="filter-btn" onclick="filterBooks('business', this)">Business, Finance & Trade (6)</button>
+        <button class="filter-btn" onclick="filterBooks('medical', this)">Medical & Pharma (2)</button>
+        <button class="filter-btn" onclick="filterBooks('exam-pro', this)">SAT, IELTS & Math in English (3)</button>
+      </div>
+
+      <div class="gallery" id="special-gallery">
+        <!-- Engineering, IT & Industrial -->
+        <div class="book-card" data-cat="tech" onclick="openModal('images/it.jpg')">
+          <img src="images/it.jpg" alt="IT & Software Language" />
+          <div class="book-info"><div class="book-tag">Technical & IT</div><div class="book-title">IT & Software</div></div>
+        </div>
+        <div class="book-card" data-cat="tech" onclick="openModal('images/aviation.jpg')">
+          <img src="images/aviation.jpg" alt="Aviation & Flight Language" />
+          <div class="book-info"><div class="book-tag">Aviation</div><div class="book-title">Aviation & Flight (ICAO)</div></div>
+        </div>
+        <div class="book-card" data-cat="tech" onclick="openModal('images/oilgas.jpg')">
+          <img src="images/oilgas.jpg" alt="Oil, Gas & Construction" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">Oil, Gas & Construction</div></div>
+        </div>
+                <div class="book-card" data-cat="tech" onclick="openModal('images/mechanical.jpg')">
+          <img src="images/mechanical.jpg" alt="Mechanical Language" />
+          <div class="book-info"><div class="book-tag">Engineering</div><div class="book-title">Mechanical Language</div></div>
+        </div>
+        <div class="book-card" data-cat="tech" onclick="openModal('images/electrical.jpg')">
+          <img src="images/electrical.jpg" alt="Electrical Language" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">Electrical Language</div></div>
+        </div>
+        <div class="book-card" data-cat="tech" onclick="openModal('images/ic.jpg')">
+          <img src="images/ic.jpg" alt="I&C Language" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">I&C Language</div></div>
+        </div>
+
+        <!-- Business, Trade & Hospitality -->
+        <div class="book-card" data-cat="business" onclick="openModal('images/business.jpg')">
+          <img src="images/business.jpg" alt="Business & Executive English" />
+          <div class="book-info"><div class="book-tag">Business</div><div class="book-title">Business & Executive</div></div>
+        </div>
+        <div class="book-card" data-cat="business" onclick="openModal('images/finance.jpg')">
+          <img src="images/finance.jpg" alt="Banking & Finance Language" />
+          <div class="book-info"><div class="book-tag">Finance</div><div class="book-title">Banking & Finance</div></div>
+        </div>
+        <div class="book-card" data-cat="business" onclick="openModal('images/legal.jpg')">
+          <img src="images/legal.jpg" alt="Legal & Contract Language" />
+          <div class="book-info"><div class="book-tag">Professional</div><div class="book-title">Legal & Contract</div></div>
+        </div>
+        <div class="book-card" data-cat="business" onclick="openModal('images/hr.jpg')">
+          <img src="images/hr.jpg" alt="HR & Recruitment Language" />
+          <div class="book-info"><div class="book-tag">Professional</div><div class="book-title">HR & Recruitment</div></div>
+        </div>
+        <div class="book-card" data-cat="business" onclick="openModal('images/trade.jpg')">
+          <img src="images/trade.jpg" alt="Foreign Trade & Logistics" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">Foreign Trade & Logistics</div></div>
+        </div>
+        <div class="book-card" data-cat="business" onclick="openModal('images/hospitality.jpg')">
+          <img src="images/hospitality.jpg" alt="Hospitality & Tourism" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">Hospitality & Tourism</div></div>
+        </div>
+
+        <!-- Medical & Pharma -->
+        <div class="book-card" data-cat="medical" onclick="openModal('images/medical.jpg')">
+          <img src="images/medical.jpg" alt="Medical & Clinical Language" />
+          <div class="book-info"><div class="book-tag">Medical</div><div class="book-title">Medical & Clinical</div></div>
+        </div>
+        <div class="book-card" data-cat="medical" onclick="openModal('images/pharma.jpg')">
+          <img src="images/pharma.jpg" alt="PharmaLanguage" />
+          <div class="book-info"><div class="book-tag">Specialized ESP</div><div class="book-title">PharmaLanguage</div></div>
+        </div>
+
+        <!-- Academic & Exam Immersion -->
+        <div class="book-card" data-cat="exam-pro" onclick="openModal('images/sat.jpg')">
+          <img src="images/sat.jpg" alt="SAT Preparation" />
+          <div class="book-info"><div class="book-tag">Academic</div><div class="book-title">SAT Preparation</div></div>
+        </div>
+        <div class="book-card" data-cat="exam-pro" onclick="openModal('images/ielts.jpg')">
+          <img src="images/ielts.jpg" alt="IELTS Academic Preparation" />
+          <div class="book-info"><div class="book-tag">Academic</div><div class="book-title">IELTS Academic</div></div>
+        </div>
+        <div class="book-card" data-cat="exam-pro" onclick="openModal('images/math.jpg')">
+          <img src="images/math.jpg" alt="Mathematics in English" />
+          <div class="book-info"><div class="book-tag">Academic</div><div class="book-title">Mathematics</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: CORE GENERAL ENGLISH & UNIVERSITY PREP (9 COURSES) -->
+    <div class="card">
+      <h3 data-en="🎓 Core English Levels (Starter – C2) & University Prep (9 Programs)"
+          data-ru="🎓 Базовые уровни английского (Starter – C2) и подготовка к вузам (9 программ)">
+        🎓 Core English Levels (Starter – C2) & University Prep (9 Programs)
+      </h3>
+      <p class="card-sub"
+         data-en="Complete step-by-step progression from zero to C2 mastery, plus TOEFL and High School/Master's admissions."
+         data-ru="Пошаговое обучение с нуля до уровня C2, а также подготовка к TOEFL, школе и магистратуре.">
+        Complete step-by-step progression from zero to C2 mastery, plus TOEFL and High School/Master's admissions.
+      </p>
+
+      <div class="gallery">
+        <div class="book-card" onclick="openModal('images/starter.jpg')">
+          <img src="images/starter.jpg" alt="Preparation for Beginner" />
+          <div class="book-info"><div class="book-tag">Starter</div><div class="book-title">Preparation for Beginner</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/a1.jpg')">
+          <img src="images/a1.jpg" alt="Beginner Level A1" />
+          <div class="book-info"><div class="book-tag">Level A1</div><div class="book-title">Beginner</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/a2.jpg')">
+          <img src="images/a2.jpg" alt="Elementary Level A2" />
+          <div class="book-info"><div class="book-tag">Level A2</div><div class="book-title">Elementary</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/b1.jpg')">
+          <img src="images/b1.jpg" alt="Pre-Intermediate Level B1" />
+          <div class="book-info"><div class="book-tag">Level B1</div><div class="book-title">Pre-Intermediate</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/b2.jpg')">
+          <img src="images/b2.jpg" alt="Intermediate Level B2" />
+          <div class="book-info"><div class="book-tag">Level B2</div><div class="book-title">Intermediate</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/c1.jpg')">
+          <img src="images/c1.jpg" alt="Upper-Intermediate Level C1" />
+          <div class="book-info"><div class="book-tag">Level C1</div><div class="book-title">Upper-Intermediate</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/c2.jpg')">
+          <img src="images/c2.jpg" alt="Advanced Level C2" />
+          <div class="book-info"><div class="book-tag">Level C2</div><div class="book-title">Advanced</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/toefl.jpg')">
+          <img src="images/toefl.jpg" alt="TOEFL Preparation" />
+          <div class="book-info"><div class="book-tag">TOEFL</div><div class="book-title">TOEFL Preparation</div></div>
+        </div>
+        <div class="book-card" onclick="openModal('images/highschool.jpg')">
+          <img src="images/highschool.jpg" alt="High School & Master's" />
+          <div class="book-info"><div class="book-tag">Academic</div><div class="book-title">High School & Master's</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACTS -->
+    <div class="card">
+      <h3 data-en="📲 Contact & Enrollment" data-ru="📲 Контакты и запись на обучение">📲 Contact & Enrollment</h3>
+      <div class="btn-grid">
+        <a class="btn btn-wa" href="https://wa.me" target="_blank">💬 WhatsApp (UAE): +971 56 930 5804</a>
+        <a class="btn btn-wa" href="https://wa.me" target="_blank">💬 WhatsApp (RU): +7 981 896-23-55</a>
+        <a class="btn btn-tg" href="https://t.me" target="_blank">✈️ Telegram: @vepaly_online7</a>
+        <a class="btn btn-ig" href="https://instagram.com" target="_blank">📸 Instagram: @vepalyonlineeducation</a>
+        <a class="btn btn-call" href="tel:+79818962355">📞 Call / Imo / Facebook: +7 981 896-23-55</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ZOOM MODAL -->
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <img id="modal-img" src="" alt="Book Preview" />
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'ru' : 'en';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + currentLang);
+      });
+    }
+    function filterBooks(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#special-gallery .book-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+    function openModal(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal').classList.add('open');
+    }
+  </script>
+</body>
+</html>
